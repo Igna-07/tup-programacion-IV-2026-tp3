@@ -1,0 +1,94 @@
+@url=http://localhost:3000
+
+### Login
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ignacio@mail.com",
+    "password": "hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+### Listado de conductores
+GET {{url}}/conductores
+Authorization: Bearer {{token}}
+
+### Detalle de conductor
+GET {{url}}/conductores/1
+Authorization: Bearer {{token}}
+
+### Conductor que no existe (404)
+GET {{url}}/conductores/999
+Authorization: Bearer {{token}}
+
+### Crear conductor
+POST {{url}}/conductores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Juan",
+    "apellido": "Pérez",
+    "dni": "35123456",
+    "numeroLicencia": "LR35123456",
+    "fechaAltaLicencia": "2022-03-10",
+    "fechaVencimientoLicencia": "2027-03-10"
+}
+
+### Crear otro conductor
+POST {{url}}/conductores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "María",
+    "apellido": "Gómez",
+    "dni": "40987654",
+    "numeroLicencia": "LR40987654",
+    "fechaAltaLicencia": "2023-07-01",
+    "fechaVencimientoLicencia": "2028-07-01"
+}
+
+### Crear conductor con datos invalidos (400)
+POST {{url}}/conductores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Juan2",
+    "apellido": "",
+    "dni": "12",
+    "numeroLicencia": "x",
+    "fechaAltaLicencia": "2027-01-01",
+    "fechaVencimientoLicencia": "2020-01-01"
+}
+
+### Modificar conductor
+PUT {{url}}/conductores/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Juan Carlos",
+    "apellido": "Pérez",
+    "dni": "35123456",
+    "numeroLicencia": "LR35123456",
+    "fechaAltaLicencia": "2022-03-10",
+    "fechaVencimientoLicencia": "2027-03-10"
+}
+
+### Eliminar conductor
+DELETE {{url}}/conductores/2
+Authorization: Bearer {{token}}
+
+### Viajes de un conductor
+GET {{url}}/conductores/1/viajes
+Authorization: Bearer {{token}}
+
+### Total de kilometros de un conductor
+GET {{url}}/conductores/1/kilometros
+Authorization: Bearer {{token}}
