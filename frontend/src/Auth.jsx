@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useState } from "react";
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const API_URL = "http://localhost:3000";
 
 // Contexto para compartir el estado de autenticacion
