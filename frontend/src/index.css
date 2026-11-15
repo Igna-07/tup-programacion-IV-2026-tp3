@@ -193,6 +193,26 @@ td.acciones button {
   text-align: center;
 }
 
+/* Viajes */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filtros div {
+  flex: 1;
+  min-width: 220px;
+}
+
+.total {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #eef4fa;
+  border-radius: 6px;
+  text-align: center;
+}
+
 .aviso {
   text-align: center;
   padding: 20px;

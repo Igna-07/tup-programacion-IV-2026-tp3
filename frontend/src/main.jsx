@@ -12,6 +12,8 @@ import { Vehiculos } from "./Vehiculos";
 import { VehiculoForm } from "./VehiculoForm";
 import { Conductores } from "./Conductores";
 import { ConductorForm } from "./ConductorForm";
+import { Viajes } from "./Viajes";
+import { ViajeForm } from "./ViajeForm";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -30,6 +32,8 @@ createRoot(document.getElementById("root")).render(
               <Route path="conductores" element={<Conductores />} />
               <Route path="conductores/nuevo" element={<ConductorForm />} />
               <Route path="conductores/:id" element={<ConductorForm />} />
+              <Route path="viajes" element={<Viajes />} />
+              <Route path="viajes/nuevo" element={<ViajeForm />} />
             </Route>
           </Route>
         </Routes>
