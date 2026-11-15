@@ -5,6 +5,7 @@ import authRouter, { authConfig } from "./auth.js";
 import usuariosRouter from "./usuarios.js";
 import vehiculosRouter from "./vehiculos.js";
 import conductoresRouter from "./conductores.js";
+import viajesRouter from "./viajes.js";
 
 conectarDB();
 
@@ -28,6 +29,7 @@ app.use("/auth", authRouter);
 app.use("/usuarios", usuariosRouter);
 app.use("/vehiculos", vehiculosRouter);
 app.use("/conductores", conductoresRouter);
+app.use("/viajes", viajesRouter);
 
 // Ruta no encontrada
 app.use((req, res) => {

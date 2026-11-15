@@ -85,10 +85,6 @@ Authorization: Bearer {{token}}
 DELETE {{url}}/conductores/2
 Authorization: Bearer {{token}}
 
-### Viajes de un conductor
+### Historial de viajes de un conductor y total de km
 GET {{url}}/conductores/1/viajes
-Authorization: Bearer {{token}}
-
-### Total de kilometros de un conductor
-GET {{url}}/conductores/1/kilometros
 Authorization: Bearer {{token}}

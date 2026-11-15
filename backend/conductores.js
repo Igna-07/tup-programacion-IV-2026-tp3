@@ -6,6 +6,7 @@ import {
   validarId,
   verificarValidaciones,
 } from "./validaciones.js";
+import { obtenerViajes } from "./viajes.js";
 
 const router = express.Router();
 
@@ -186,6 +187,27 @@ router.delete(
 
     await db.execute("DELETE FROM conductores WHERE id=?", [id]);
     res.json({ mensaje: "Conductor eliminado" });
+  },
+);
+
+// Historial de viajes del conductor y total de kilometros
+router.get(
+  "/:id/viajes",
+  validarAutenticacion,
+  validarId,
+  verificarValidaciones,
+  async (req, res) => {
+    const id = Number(req.params.id);
+
+    const [conductores] = await db.execute(
+      "SELECT id FROM conductores WHERE id=?",
+      [id],
+    );
+    if (conductores.length === 0) {
+      return res.status(404).json({ mensaje: "Conductor no encontrado" });
+    }
+
+    res.json(await obtenerViajes({ conductorId: id }));
   },
 );
 

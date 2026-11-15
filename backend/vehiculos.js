@@ -6,6 +6,7 @@ import {
   validarVehiculo,
   verificarValidaciones,
 } from "./validaciones.js";
+import { obtenerViajes } from "./viajes.js";
 
 const router = express.Router();
 
@@ -139,6 +140,26 @@ router.delete(
 
     await db.execute("DELETE FROM vehiculos WHERE id=?", [id]);
     res.json({ mensaje: "Vehiculo eliminado" });
+  },
+);
+
+// Historial de viajes del vehiculo y total de kilometros
+router.get(
+  "/:id/viajes",
+  validarAutenticacion,
+  validarId,
+  verificarValidaciones,
+  async (req, res) => {
+    const id = Number(req.params.id);
+
+    const [vehiculos] = await db.execute("SELECT id FROM vehiculos WHERE id=?", [
+      id,
+    ]);
+    if (vehiculos.length === 0) {
+      return res.status(404).json({ mensaje: "Vehiculo no encontrado" });
+    }
+
+    res.json(await obtenerViajes({ vehiculoId: id }));
   },
 );
 

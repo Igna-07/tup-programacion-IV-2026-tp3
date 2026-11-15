@@ -1,0 +1,115 @@
+@url=http://localhost:3000
+
+### Login
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ignacio@mail.com",
+    "password": "hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+### Listado de viajes (con total de km)
+GET {{url}}/viajes
+Authorization: Bearer {{token}}
+
+### Viajes filtrados por vehiculo
+GET {{url}}/viajes?vehiculoId=1
+Authorization: Bearer {{token}}
+
+### Viajes filtrados por conductor
+GET {{url}}/viajes?conductorId=1
+Authorization: Bearer {{token}}
+
+### Filtro invalido (400)
+GET {{url}}/viajes?vehiculoId=abc
+Authorization: Bearer {{token}}
+
+### Detalle de viaje
+GET {{url}}/viajes/1
+Authorization: Bearer {{token}}
+
+### Registrar viaje
+POST {{url}}/viajes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "vehiculoId": 1,
+    "conductorId": 1,
+    "fechaSalida": "2026-11-10",
+    "fechaLlegada": "2026-11-11",
+    "origen": "La Rioja",
+    "destino": "Córdoba",
+    "kilometros": 460,
+    "observaciones": "Carga de mercaderia"
+}
+
+### Registrar otro viaje
+POST {{url}}/viajes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "vehiculoId": 1,
+    "conductorId": 1,
+    "fechaSalida": "2026-11-12",
+    "fechaLlegada": "2026-11-12",
+    "origen": "Córdoba",
+    "destino": "La Rioja",
+    "kilometros": 460
+}
+
+### Registrar viaje con fechas invalidas (400)
+POST {{url}}/viajes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "vehiculoId": 1,
+    "conductorId": 1,
+    "fechaSalida": "2026-11-12",
+    "fechaLlegada": "2026-11-01",
+    "origen": "",
+    "destino": "Catamarca",
+    "kilometros": 0
+}
+
+### Registrar viaje con vehiculo inexistente (404)
+POST {{url}}/viajes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "vehiculoId": 999,
+    "conductorId": 1,
+    "fechaSalida": "2026-11-10",
+    "fechaLlegada": "2026-11-10",
+    "origen": "La Rioja",
+    "destino": "Chilecito",
+    "kilometros": 190
+}
+
+### Modificar viaje
+PUT {{url}}/viajes/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "vehiculoId": 1,
+    "conductorId": 1,
+    "fechaSalida": "2026-11-10",
+    "fechaLlegada": "2026-11-11",
+    "origen": "La Rioja",
+    "destino": "Córdoba",
+    "kilometros": 465,
+    "observaciones": "Se corrigieron los km"
+}
+
+### Eliminar viaje
+DELETE {{url}}/viajes/2
+Authorization: Bearer {{token}}

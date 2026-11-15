@@ -88,10 +88,6 @@ Authorization: Bearer {{token}}
 DELETE {{url}}/vehiculos/2
 Authorization: Bearer {{token}}
 
-### Viajes de un vehiculo
+### Historial de viajes de un vehiculo y total de km
 GET {{url}}/vehiculos/1/viajes
-Authorization: Bearer {{token}}
-
-### Total de kilometros de un vehiculo
-GET {{url}}/vehiculos/1/kilometros
 Authorization: Bearer {{token}}
