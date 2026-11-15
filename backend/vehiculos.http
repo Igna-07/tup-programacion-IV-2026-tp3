@@ -1,0 +1,97 @@
+@url=http://localhost:3000
+
+### Login
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ignacio@mail.com",
+    "password": "hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+### Listado de vehiculos
+GET {{url}}/vehiculos
+Authorization: Bearer {{token}}
+
+### Listado sin token (401)
+GET {{url}}/vehiculos
+
+### Detalle de vehiculo
+GET {{url}}/vehiculos/1
+Authorization: Bearer {{token}}
+
+### Vehiculo que no existe (404)
+GET {{url}}/vehiculos/999
+Authorization: Bearer {{token}}
+
+### Id invalido (400)
+GET {{url}}/vehiculos/abc
+Authorization: Bearer {{token}}
+
+### Crear vehiculo
+POST {{url}}/vehiculos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "marca": "Mercedes-Benz",
+    "modelo": "Sprinter 515",
+    "patente": "AB123CD",
+    "anio": 2020,
+    "capacidadCarga": 3500
+}
+
+### Crear otro vehiculo
+POST {{url}}/vehiculos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "marca": "Iveco",
+    "modelo": "Tector",
+    "patente": "KLM456",
+    "anio": 2012,
+    "capacidadCarga": 9000
+}
+
+### Crear vehiculo con datos invalidos (400)
+POST {{url}}/vehiculos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "marca": "",
+    "modelo": "Hilux",
+    "patente": "123",
+    "anio": 1800,
+    "capacidadCarga": -5
+}
+
+### Modificar vehiculo
+PUT {{url}}/vehiculos/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "marca": "Mercedes-Benz",
+    "modelo": "Sprinter 515 CDI",
+    "patente": "AB123CD",
+    "anio": 2021,
+    "capacidadCarga": 3800
+}
+
+### Eliminar vehiculo
+DELETE {{url}}/vehiculos/2
+Authorization: Bearer {{token}}
+
+### Viajes de un vehiculo
+GET {{url}}/vehiculos/1/viajes
+Authorization: Bearer {{token}}
+
+### Total de kilometros de un vehiculo
+GET {{url}}/vehiculos/1/kilometros
+Authorization: Bearer {{token}}

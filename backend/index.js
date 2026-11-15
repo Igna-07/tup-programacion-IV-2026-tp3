@@ -3,6 +3,7 @@ import cors from "cors";
 import { conectarDB } from "./db.js";
 import authRouter, { authConfig } from "./auth.js";
 import usuariosRouter from "./usuarios.js";
+import vehiculosRouter from "./vehiculos.js";
 
 conectarDB();
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 
 app.use("/auth", authRouter);
 app.use("/usuarios", usuariosRouter);
+app.use("/vehiculos", vehiculosRouter);
 
 // Ruta no encontrada
 app.use((req, res) => {
