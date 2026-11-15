@@ -1,0 +1,54 @@
+@url=http://localhost:3000
+
+### Registro de usuario
+POST {{url}}/auth/registro
+Content-Type: application/json
+
+{
+    "nombre": "Ignacio",
+    "email": "ignacio@mail.com",
+    "password": "hola1234"
+}
+
+### Registro con datos invalidos (400)
+POST {{url}}/auth/registro
+Content-Type: application/json
+
+{
+    "nombre": "123",
+    "email": "noesunmail",
+    "password": "123"
+}
+
+### Login
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ignacio@mail.com",
+    "password": "hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+### Login con contraseña incorrecta (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ignacio@mail.com",
+    "password": "otra1234"
+}
+
+### Perfil del usuario logueado
+GET {{url}}/usuarios/perfil
+Authorization: Bearer {{token}}
+
+### Consultar usuario por id (403 si no es el propio)
+GET {{url}}/usuarios/2
+Authorization: Bearer {{token}}
+
+### Sin token (401)
+GET {{url}}/usuarios/perfil

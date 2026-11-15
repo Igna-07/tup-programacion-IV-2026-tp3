@@ -1,0 +1,46 @@
+import express from "express";
+import cors from "cors";
+import { conectarDB } from "./db.js";
+import authRouter, { authConfig } from "./auth.js";
+import usuariosRouter from "./usuarios.js";
+
+conectarDB();
+
+const app = express();
+const port = 3000;
+
+// Para interpretar body como JSON
+app.use(express.json());
+
+// Habilito CORS
+app.use(cors());
+
+// Configurar passport
+authConfig();
+
+app.get("/", (req, res) => {
+  res.send("API de transporte funcionando");
+});
+
+app.use("/auth", authRouter);
+app.use("/usuarios", usuariosRouter);
+
+// Ruta no encontrada
+app.use((req, res) => {
+  res.status(404).json({ mensaje: "Ruta no encontrada" });
+});
+
+// Manejo de errores
+app.use((err, req, res, next) => {
+  // JSON mal formado en el body
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ mensaje: "JSON no valido" });
+  }
+
+  console.error(err);
+  res.status(500).json({ mensaje: "Error interno del servidor" });
+});
+
+app.listen(port, () => {
+  console.log(`La aplicación esta funcionando en ${port}`);
+});
