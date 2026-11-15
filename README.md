@@ -26,6 +26,7 @@ Crear un archivo `.env` (hay un ejemplo en `.env.example`):
 
 ```
 DB_HOST=localhost
+DB_PORT=3306
 DB_USER=root
 DB_PASS=
 DB_DATABASE=tp3_transporte
