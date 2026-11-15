@@ -1,0 +1,199 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #e6e9ee;
+  color: #222;
+}
+
+main {
+  width: 90%;
+  max-width: 1000px;
+  margin: 20px auto;
+  border: 1px solid #b8c0cc;
+  border-radius: 10px;
+  background-color: white;
+  padding: 20px;
+}
+
+h1,
+h2 {
+  text-align: center;
+}
+
+h1 {
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+h3 {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.centrado {
+  text-align: center;
+}
+
+/* Navegacion */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0 0 10px 0;
+  margin: 0 0 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+nav li {
+  padding: 0.5rem 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav li.active {
+  background-color: #3b5b7a;
+  border-radius: 6px;
+}
+
+nav li.active a {
+  color: white;
+  font-weight: bold;
+}
+
+nav li.usuario {
+  margin-left: auto;
+  color: #555;
+}
+
+/* Formularios */
+form {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px;
+  margin-top: 3px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3b5b7a;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #2c4560;
+}
+
+button.secundario {
+  background-color: #888;
+}
+
+button.peligro {
+  background-color: #c0392b;
+}
+
+button.chico {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 14px;
+}
+
+th {
+  background-color: #f0f2f5;
+}
+
+td.acciones {
+  white-space: nowrap;
+}
+
+td.acciones button {
+  margin: 2px;
+}
+
+/* Pagina de inicio */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.tarjeta {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+}
+
+.aviso {
+  text-align: center;
+  padding: 20px;
+}
