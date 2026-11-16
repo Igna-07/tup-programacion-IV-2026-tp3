@@ -20,11 +20,33 @@ export function mensajeError(data) {
   return data?.mensaje || "Ocurrió un error";
 }
 
+const MENSAJE_SESION_VENCIDA = "Tu sesión venció, ingresá de nuevo";
+
+// Lee la fecha de expiracion (exp) que viene dentro del JWT
+function tokenVencido(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.exp * 1000 < Date.now();
+  } catch {
+    return true;
+  }
+}
+
+// Al abrir la pagina reviso si la sesion guardada ya vencio
+const tokenGuardado = localStorage.getItem("token");
+const sesionVencida = tokenGuardado !== null && tokenVencido(tokenGuardado);
+if (sesionVencida) {
+  localStorage.removeItem("token");
+  localStorage.removeItem("nombre");
+}
+
 export const AuthProvider = ({ children }) => {
   // Guardo la sesion en localStorage para no perderla al recargar
   const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [nombre, setNombre] = useState(() => localStorage.getItem("nombre"));
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(
+    sesionVencida ? MENSAJE_SESION_VENCIDA : null,
+  );
 
   const login = useCallback(async (email, password) => {
     setError(null);
@@ -71,9 +93,10 @@ export const AuthProvider = ({ children }) => {
         headers: { ...options.headers, Authorization: `Bearer ${token}` },
       });
 
-      // Si el token vencio (4 horas) cierro la sesion
+      // Si el token vencio (4 horas) cierro la sesion y aviso
       if (response.status === 401) {
         logout();
+        setError(MENSAJE_SESION_VENCIDA);
       }
 
       return response;
