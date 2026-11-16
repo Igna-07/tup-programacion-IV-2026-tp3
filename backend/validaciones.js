@@ -23,7 +23,7 @@ export const validarRegistro = [
     .isEmail()
     .withMessage("Email no valido")
     .isLength({ max: 100 })
-    .normalizeEmail(),
+    .toLowerCase(),
   body("password")
     .isStrongPassword({
       minLength: 8, // Minimo de 8 caracteres
@@ -39,7 +39,7 @@ export const validarRegistro = [
 ];
 
 export const validarLogin = [
-  body("email").trim().isEmail().withMessage("Email no valido").normalizeEmail(),
+  body("email").trim().isEmail().withMessage("Email no valido").toLowerCase(),
   body("password")
     .notEmpty()
     .withMessage("La contraseña es obligatoria")

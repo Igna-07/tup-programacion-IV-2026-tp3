@@ -43,7 +43,9 @@ export async function obtenerViajes({ vehiculoId, conductorId } = {}) {
 
   const [viajes] = await db.execute(sql, parametros);
 
-  const totalKilometros = viajes.reduce((t, v) => t + Number(v.kilometros), 0);
+  const suma = viajes.reduce((t, v) => t + Number(v.kilometros), 0);
+  // Redondeo a 2 decimales para evitar cosas como 460.30000000000004
+  const totalKilometros = Math.round(suma * 100) / 100;
 
   return { viajes, totalKilometros };
 }
