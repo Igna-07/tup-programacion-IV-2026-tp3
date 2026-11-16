@@ -145,7 +145,10 @@ export function Viajes() {
               <td>{v.vehiculo}</td>
               <td>{v.conductor}</td>
               <td>{v.observaciones}</td>
-              <td>
+              <td className="acciones">
+                <Link to={`/viajes/${v.id}`}>
+                  <button className="chico secundario">Editar</button>
+                </Link>
                 <button className="chico peligro" onClick={() => eliminar(v)}>
                   Eliminar
                 </button>

@@ -34,6 +34,7 @@ createRoot(document.getElementById("root")).render(
               <Route path="conductores/:id" element={<ConductorForm />} />
               <Route path="viajes" element={<Viajes />} />
               <Route path="viajes/nuevo" element={<ViajeForm />} />
+              <Route path="viajes/:id" element={<ViajeForm />} />
             </Route>
           </Route>
         </Routes>
